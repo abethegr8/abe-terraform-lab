@@ -15,7 +15,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: azure-aks-lab
+        working-directory: projects/azure-aks-lab
 
     env:
       ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}

@@ -33,7 +33,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: azure-aks-lab
+        working-directory: projects/azure-aks-lab
 
     steps:
       - name: Checkout repository
@@ -67,7 +67,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: aks-destroy-plan
-          path: azure-aks-lab/tfdestroyplan
+          path: projects/azure-aks-lab/tfdestroyplan
           retention-days: 1
 
   destroy:
@@ -78,7 +78,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: azure-aks-lab
+        working-directory: projects/azure-aks-lab
 
     steps:
       - name: Checkout repository
@@ -103,7 +103,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: aks-destroy-plan
-          path: azure-aks-lab
+          path: projects/azure-aks-lab
 
       - name: Terraform Destroy
         run: terraform apply -input=false -lock-timeout=5m tfdestroyplan
