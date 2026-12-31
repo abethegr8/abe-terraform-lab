@@ -16,20 +16,27 @@ This repository is a hands-on platform engineering project focused on repeatable
 
 ## Repository structure
 
-```text
 abe-terraform-lab/
 ├── .github/
 │   └── workflows/
 │       ├── terraform-aks.yml
 │       ├── terraform-aks-deploy.yml
 │       └── terraform-aks-destroy.yml
-├── azure-aks-lab/
-│   └── ... Terraform configuration for AKS
-└── azure-storage-lab/
-    └── ... Terraform configuration for Azure Storage exercises
-```
+├── modules/
+├── projects/
+│   ├── azure-aks-lab/
+│   ├── azure-appgw-lab/
+│   └── azure-storage-lab/
+├── docs/
+├── .gitignore
+└── README.md
 
 Each lab is a separate Terraform root module. Changes in one lab do not automatically affect the other's state.
+- `.github/workflows/` - Infrastructure deployment automation.
+- `modules/` - Reusable Terraform modules (planned).
+- `projects/` - Independent Terraform root modules.
+- `docs/` - Architecture diagrams and technical documentation (planned).
+
 
 ## Architecture
 
@@ -61,13 +68,13 @@ The state storage account is managed separately from the resources in these labs
 
 ## Terraform remote state
 
-Both labs use the `azurerm` backend in the same Azure Storage account and blob container, with **different state keys**:
+All labs use the `azurerm` backend in the same Azure Storage account and blob container, with **different state keys**:
 
 | Lab | Backend state key | Execution |
 | --- | --- | --- |
-| `azure-aks-lab` | `aks/terraform.tfstate` | GitHub Actions or local CLI |
+| `projects/azure-aks-lab` | `aks/terraform.tfstate` | GitHub Actions or local CLI |
 | `azure-storage-lab` | `storage/terraform.tfstate` | Local CLI |
-
+| `projects/azure-appgw-lab` |	`appgw/terraform.tfstate` |	Local CLI
 Backend resources used in this lab:
 
 - Resource group: `rg-tfstate`

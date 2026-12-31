@@ -27,7 +27,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: azure-aks-lab
+        working-directory: projects/azure-aks-lab
 
     steps:
       - name: Checkout repository
@@ -58,7 +58,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: aks-tfplan
-          path: azure-aks-lab/tfplan
+          path: projects/azure-aks-lab/tfplan
           retention-days: 1
 
   apply:
@@ -69,7 +69,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: azure-aks-lab
+        working-directory: projects/azure-aks-lab
 
     steps:
       - name: Checkout repository
@@ -94,7 +94,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: aks-tfplan
-          path: azure-aks-lab
+          path: projects/azure-aks-lab
 
       - name: Terraform Apply
         run: terraform apply -input=false -lock-timeout=5m tfplan
